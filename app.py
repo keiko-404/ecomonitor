@@ -1,9 +1,17 @@
+import os
 import streamlit as st
 from dotenv import load_dotenv
 from openai import OpenAI
 from datos import generar_datos
 
-load_dotenv()  # carga OPENAI_API_KEY desde .env
+load_dotenv()  # En local: carga OPENAI_API_KEY desde .env
+
+# En Streamlit Cloud la clave viene de st.secrets; en local, del .env
+try:
+    if "OPENAI_API_KEY" in st.secrets:
+        os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+except Exception:
+    pass
 
 MODELO = "gpt-6-luna"  # si falla, cambia a "gpt-4o-mini"
 
